@@ -164,7 +164,7 @@ const Hero: React.FC = () => {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-2xl sm:text-3xl lg:text-4xl font-semibold gradient-text mb-8"
           >
-            Aspiring Software Engineer & AI/ML Enthusiast
+            Software Engineer & AI/ML Enthusiast
           </motion.h2>
 
           {/* Description */}
@@ -174,7 +174,7 @@ const Hero: React.FC = () => {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="text-lg sm:text-xl text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed"
           >
-            I am an aspiring Software Engineer with a strong interest in technology and problem solving.
+            I am a Software Engineer with a strong interest in technology and problem solving.
             Eager to learn, grow, and contribute to impactful projects while exploring different areas of the software industry.
           </motion.p>
 

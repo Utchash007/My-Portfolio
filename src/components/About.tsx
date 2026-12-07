@@ -86,7 +86,7 @@ const About: React.FC = () => {
           >
             <div className="space-y-5 text-gray-400 leading-relaxed text-sm sm:text-base">
               <p>
-                I am an aspiring Software Engineer with a strong foundation in software development and a keen interest in exploring emerging technologies.
+                I am a Software Engineer with a strong foundation in software development and a keen interest in exploring emerging technologies.
                 I enjoy tackling complex problems, learning new tools and frameworks, and applying analytical thinking to create practical and efficient solutions.
                 With a proactive mindset and a passion for continuous growth, I aim to contribute meaningfully to collaborative teams
                 while taking on challenges that push my skills further.

@@ -61,7 +61,7 @@ export const experience: Experience[] = [
   {
     company: "Softifybd Limited",
     position: "Software Engineer",
-    duration: "Nov 2025 - Present",
+    duration: "Nov 2025 - Sep 2026",
     description: "Contributing to the development of ISPDigital, an ISP management and billing ERP system using C#, ASP.NET Core, MVC, and WebAPI. Diagnosing and resolving production issues reported by support teams, improving system stability and reliability across live deployments. Refactored controller-level business logic into a dedicated service layer, reducing duplication and improving maintainability.",
     technologies: ["C#", "ASP.NET Core", "MVC", "WebAPI", "ERP"]
   }

@@ -13,7 +13,7 @@ const Footer: React.FC = () => {
             viewport={{ once: true }}
           >
             <p className="text-gray-500 text-sm sm:text-base leading-relaxed max-w-lg mx-auto">
-              © 2025 Shariar Hasan. Made using React & Tailwind CSS
+              © 2026 Shariar Hasan. Made using React & Tailwind CSS
             </p>
           </motion.div>
         </div>
