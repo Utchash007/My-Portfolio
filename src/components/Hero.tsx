@@ -5,23 +5,7 @@ import Terminal from './Terminal';
 
 const Hero: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [displayedName, setDisplayedName] = useState('');
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
-  const fullName = 'Shariar Hasan';
-
-  // Typewriter effect
-  useEffect(() => {
-    let i = 0;
-    const timer = setInterval(() => {
-      if (i <= fullName.length) {
-        setDisplayedName(fullName.slice(0, i));
-        i++;
-      } else {
-        clearInterval(timer);
-      }
-    }, 100);
-    return () => clearInterval(timer);
-  }, []);
 
   // Particle animation
   useEffect(() => {
@@ -146,16 +130,10 @@ const Hero: React.FC = () => {
             </span>
           </motion.div>
 
-          {/* Name with typewriter */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-6"
-          >
-            {displayedName}
-            <span className="inline-block w-[3px] h-[0.9em] bg-primary-400 ml-1 align-middle" style={{ animation: 'blink-caret 0.8s step-end infinite' }} />
-          </motion.h1>
+          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-6">
+            Shariar Hasan
+            <span aria-hidden="true" className="inline-block w-[3px] h-[0.9em] bg-primary-400 ml-1 align-middle motion-safe:animate-[blink-caret_0.8s_step-end_infinite]" />
+          </h1>
 
           {/* Title */}
           <motion.h2

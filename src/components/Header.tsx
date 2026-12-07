@@ -55,7 +55,7 @@ const Header: React.FC = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center">
-            <h1 className="text-lg sm:text-xl font-bold text-white">Shariar</h1>
+            <span className="text-lg sm:text-xl font-bold text-white">Shariar Hasan</span>
           </div>
 
           {/* Desktop Navigation */}
