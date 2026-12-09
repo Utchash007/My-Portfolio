@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="104" fill="#faf9f7"/>
+  <g fill="#191d75" text-anchor="middle" font-family="Bodoni MT, Didot, 'Times New Roman', serif" font-weight="500">
+    <text x="222" y="330" font-size="300">S</text>
+    <text x="340" y="330" font-size="270">H</text>
+  </g>
+</svg>
