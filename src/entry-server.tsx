@@ -9,10 +9,12 @@ import App from './App.tsx'
  * the returned markup into `dist/index.html` so search engines and AI crawlers
  * see the homepage content in the first HTML response, before JavaScript runs.
  */
-export function render(): string {
+export { site, pageMetadata } from './data/site';
+
+export function render(path = '/'): string {
   return renderToString(
     <StrictMode>
-      <App />
+      <App path={path} />
     </StrictMode>,
   )
 }

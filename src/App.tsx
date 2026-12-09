@@ -9,9 +9,10 @@ import Education from './components/Education';
 import Achievements from './components/Achievements';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import TrustPage from './components/TrustPage';
 import { Analytics } from "@vercel/analytics/react"
 import { SpeedInsights } from "@vercel/speed-insights/react"
-function App() {
+function App({ path = '/' }: { path?: string }) {
   useEffect(() => {
     // Force dark mode always
     document.documentElement.classList.add('dark');
@@ -23,16 +24,20 @@ function App() {
     <div className="App">
       <SpeedInsights />
       <Analytics />
-      <Header />
+      <Header homePage={path === '/'} />
       <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Education />
-        <Achievements />
-        <Contact />
+        {path === '/' ? (
+          <>
+            <Hero />
+            <About />
+            <Skills />
+            <Projects />
+            <Experience />
+            <Education />
+            <Achievements />
+            <Contact />
+          </>
+        ) : <TrustPage path={path} />}
       </main>
       <Footer />
     </div>

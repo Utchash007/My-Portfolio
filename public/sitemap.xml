@@ -3,4 +3,7 @@
   <url>
     <loc>https://shariar-hasan-portfolio.vercel.app/</loc>
   </url>
+  <url><loc>https://shariar-hasan-portfolio.vercel.app/about</loc></url>
+  <url><loc>https://shariar-hasan-portfolio.vercel.app/contact</loc></url>
+  <url><loc>https://shariar-hasan-portfolio.vercel.app/privacy</loc></url>
 </urlset>

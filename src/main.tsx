@@ -5,9 +5,11 @@ import App from './App.tsx'
 
 const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Failed to find the root element');
+const pathname = window.location.pathname;
+const pagePath = pathname === '/index.html' ? '/' : pathname.replace(/(?:\/|\.html)$/, '') || '/';
 
 createRoot(rootElement).render(
   <StrictMode>
-    <App />
+    <App path={pagePath} />
   </StrictMode>,
 )

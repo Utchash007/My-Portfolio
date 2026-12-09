@@ -15,6 +15,11 @@ const Footer: React.FC = () => {
             <p className="text-gray-500 text-sm sm:text-base leading-relaxed max-w-lg mx-auto">
               © 2026 Shariar Hasan. Made using React & Tailwind CSS
             </p>
+            <nav aria-label="Portfolio information" className="flex justify-center gap-6 mt-4 text-sm text-gray-400">
+              <a href="/about" className="hover:text-white">About</a>
+              <a href="/contact" className="hover:text-white">Contact</a>
+              <a href="/privacy" className="hover:text-white">Privacy</a>
+            </nav>
           </motion.div>
         </div>
       </div>

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": { "api/content.js": { "includeFiles": "generated/content.json" } },
+  "routes": [
+    { "src": "/(?:index\\.html)?", "dest": "/api/content?page=/" },
+    { "src": "/(about|contact|privacy)(?:/|\\.html)?", "dest": "/api/content?page=/$1" },
+    { "src": "/404(?:\\.html)?", "dest": "/api/content?page=/404" },
+    { "src": "/(.*)\\.md", "headers": { "Content-Type": "text/markdown; charset=utf-8", "X-Content-Type-Options": "nosniff" }, "continue": true },
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/api/content?page=/$1" }
+  ]
+}

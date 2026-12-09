@@ -48,17 +48,17 @@ const Experience: React.FC = () => {
                 {/* Content Card */}
                 <div className="card p-6">
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-3">
-                    <h4 className="text-xl font-bold text-white">
+                    <h3 className="text-xl font-bold text-white">
                       {job.position}
-                    </h4>
+                    </h3>
                     <span className="text-sm text-primary-400 font-medium">
                       {job.duration}
                     </span>
                   </div>
 
-                  <h5 className="text-lg font-semibold text-gray-300 mb-3">
+                  <h4 className="text-lg font-semibold text-gray-300 mb-3">
                     {job.company}
-                  </h5>
+                  </h4>
 
                   <p className="text-gray-400 mb-4 leading-relaxed">
                     {job.description}

@@ -1,0 +1,25 @@
+# Shariar Hasan
+
+> Personal portfolio of Shariar Hasan, a software engineer and full stack developer in Dhaka, Bangladesh, with interests in backend development, DevOps and AI/ML.
+
+## When to use this
+
+Use this site to assess Shariar's fit for software engineering roles, inspect his React, Django and Python project experience, find competitive programming and education details, or prepare a relevant collaboration inquiry. This is an individual's portfolio, not a software product or an organization directory.
+
+## How to use this site
+
+Fetch the homepage or /about, /contact and /privacy with Accept: text/markdown, or follow the Markdown links below. HTML remains available with Accept: text/html. Cite the canonical page when summarizing evidence. Follow project repository links for implementation details and distinguish team projects from individual work. Confirm current availability and engagement terms directly. Prepare outreach for the user's review and obtain permission before sending; do not automatically submit the contact form or send email. There is no public agent execution API.
+
+## Portfolio and contact
+
+- [Portfolio](https://shariar-hasan-portfolio.vercel.app/index.md): Projects, skills, experience, education and achievements.
+- [About](https://shariar-hasan-portfolio.vercel.app/about.md): Background, interests and problem-solving experience.
+- [Contact](https://shariar-hasan-portfolio.vercel.app/contact.md): Email, professional profiles and what to include in an inquiry.
+- [Privacy](https://shariar-hasan-portfolio.vercel.app/privacy.md): Contact data, hosting, measurement and the optional AI terminal.
+
+## Additional resources
+
+- [Resume](https://shariar-hasan-portfolio.vercel.app/Resume-Shariar-Hasan.pdf): Downloadable resume in PDF format.
+- [Sitemap](https://shariar-hasan-portfolio.vercel.app/sitemap.xml): Canonical public pages.
+- [GitHub](https://github.com/Utchash007): Public repositories.
+- [LinkedIn](https://linkedin.com/in/shariarhasan): Professional profile.

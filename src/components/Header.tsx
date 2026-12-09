@@ -6,7 +6,7 @@ interface NavItem {
   href: string;
 }
 
-const Header: React.FC = () => {
+const Header = ({ homePage = true }: { homePage?: boolean }) => {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
 
@@ -63,8 +63,8 @@ const Header: React.FC = () => {
             {navItems.map((item) => (
               <a
                 key={item.name}
-                href={item.href}
-                onClick={(e) => { e.preventDefault(); scrollToSection(item.href); }}
+                href={homePage ? item.href : `/${item.href}`}
+                onClick={(e) => { if (homePage) { e.preventDefault(); scrollToSection(item.href); } }}
                 className="text-gray-400 hover:text-white transition-colors duration-200 font-medium whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-dark-900 rounded text-sm"
               >
                 {item.name}
@@ -103,8 +103,8 @@ const Header: React.FC = () => {
               {navItems.map((item) => (
                 <a
                   key={item.name}
-                  href={item.href}
-                  onClick={(e) => { e.preventDefault(); scrollToSection(item.href); }}
+                  href={homePage ? item.href : `/${item.href}`}
+                  onClick={(e) => { if (homePage) { e.preventDefault(); scrollToSection(item.href); } }}
                   className="text-left py-3 px-4 text-gray-400 hover:text-white hover:bg-white/5 transition-colors duration-200 font-medium rounded-lg mx-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-dark-900 block text-sm"
                 >
                   {item.name}
