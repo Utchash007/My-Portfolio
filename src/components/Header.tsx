@@ -1,131 +1,50 @@
-import { useState, useEffect } from 'react';
-import { Menu, X, Download } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Menu, X } from 'lucide-react';
 
-interface NavItem {
-  name: string;
-  href: string;
-}
+const sections = ['About', 'Experience', 'Projects', 'Contact'];
 
-const Header = ({ homePage = true }: { homePage?: boolean }) => {
-  const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
-  const [isScrolled, setIsScrolled] = useState<boolean>(false);
-
-  const navItems: NavItem[] = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Education', href: '#education' },
-    { name: 'Achievements', href: '#achievements' },
-    { name: 'Contact', href: '#contact' },
-  ];
-
-  const scrollToSection = (href: string): void => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-    setIsMenuOpen(false);
-  };
+export default function Header({ homePage = true }: { homePage?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const prefix = homePage ? '' : '/';
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+    if (!open) return;
+    const closeOutside = (event: Event) => {
+      if (!header.current?.contains(event.target as Node)) setOpen(false);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Close mobile menu when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent): void => {
-      if (isMenuOpen && !(event.target as HTMLElement).closest('header')) {
-        setIsMenuOpen(false);
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        toggle.current?.focus();
       }
     };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [isMenuOpen]);
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener('focusin', closeOutside);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [open]);
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${isScrolled ? 'bg-dark-900/80 backdrop-blur-xl border-b border-white/5' : 'bg-transparent'}`}>
-      <div className="container-custom px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <div className="flex items-center">
-            <span className="text-lg sm:text-xl font-bold text-white">Shariar Hasan</span>
-          </div>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-6 xl:space-x-8">
-            {navItems.map((item) => (
-              <a
-                key={item.name}
-                href={homePage ? item.href : `/${item.href}`}
-                onClick={(e) => { if (homePage) { e.preventDefault(); scrollToSection(item.href); } }}
-                className="text-gray-400 hover:text-white transition-colors duration-200 font-medium whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-dark-900 rounded text-sm"
-              >
-                {item.name}
-              </a>
-            ))}
-          </nav>
-
-          {/* Actions */}
-          <div className="flex items-center space-x-4">
-            {/* Download Resume */}
-            <a
-              href="/Resume-Shariar-Hasan.pdf"
-              download
-              className="hidden sm:flex items-center space-x-2 px-5 py-2 rounded-lg bg-primary-500 hover:bg-primary-600 transition-all duration-200 text-white font-medium text-sm"
-              style={{ boxShadow: '0 0 15px rgba(20, 184, 166, 0.3)' }}
-            >
-              <Download className="w-4 h-4" />
-              <span>Resume</span>
-            </a>
-
-            {/* Mobile Menu Button */}
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden p-2 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 transition-all duration-200 text-white"
-              aria-label="Toggle menu"
-            >
-              {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Navigation */}
-        {isMenuOpen && (
-          <div className="md:hidden py-4 border-t border-white/5 bg-dark-900/95 backdrop-blur-xl rounded-b-lg">
-            <nav className="flex flex-col space-y-1">
-              {navItems.map((item) => (
-                <a
-                  key={item.name}
-                  href={homePage ? item.href : `/${item.href}`}
-                  onClick={(e) => { if (homePage) { e.preventDefault(); scrollToSection(item.href); } }}
-                  className="text-left py-3 px-4 text-gray-400 hover:text-white hover:bg-white/5 transition-colors duration-200 font-medium rounded-lg mx-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-dark-900 block text-sm"
-                >
-                  {item.name}
-                </a>
-              ))}
-              <div className="mx-2 mt-2">
-                <a
-                  href="/Resume-Shariar-Hasan.pdf"
-                  download
-                  className="flex items-center space-x-2 px-4 py-3 rounded-lg bg-primary-500 hover:bg-primary-600 transition-all duration-200 text-white font-medium w-full justify-center text-sm"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>Resume</span>
-                </a>
-              </div>
-            </nav>
-          </div>
-        )}
+    <header ref={header} className="site-header">
+      <div className="wrap masthead">
+        <a className="monogram" href={prefix + '#home'} aria-label="Shariar Hasan home" onClick={() => setOpen(false)}>SH</a>
+        <button ref={toggle} className="menu-toggle" aria-expanded={open} aria-controls="navigation"
+          aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
+          {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        </button>
+        <nav id="navigation" aria-label="Main" className={open ? 'is-open' : ''}>
+          {sections.map(name => (
+            <a key={name} href={prefix + '#' + name.toLowerCase()} onClick={() => setOpen(false)}>{name}</a>
+          ))}
+          <a href="/Resume-Shariar-Hasan.pdf" download onClick={() => setOpen(false)}>Résumé</a>
+        </nav>
       </div>
     </header>
   );
-};
-
-export default Header;
+}

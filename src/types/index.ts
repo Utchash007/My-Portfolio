@@ -11,15 +11,12 @@ export interface Project {
 
 export interface Skill {
   name: string;
-  level: number;
-  icon: string;
+  href?: string;
 }
 
 export interface SkillCategory {
-  frontend: Skill[];
-  backend: Skill[];
-  aiml: Skill[];
-  tools: Skill[];
+  label: string;
+  items: Skill[];
 }
 
 export interface Experience {

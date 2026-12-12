@@ -1,47 +1,79 @@
-import { SkillCategory, Experience, Education } from '../types';
+import type { Experience, Education, SkillCategory } from '../types';
 
-export const skills: SkillCategory = {
-  frontend: [
-    { name: "React", level: 85, icon: "⚛️" },
-    { name: "JavaScript", level: 90, icon: "🟨" },
-    { name: "TypeScript", level: 75, icon: "🔷" },
-    { name: "HTML5", level: 95, icon: "🌐" },
-    { name: "CSS3", level: 88, icon: "🎨" },
-    { name: "Tailwind CSS", level: 80, icon: "💨" },
-    { name: "Next.js", level: 70, icon: "⚡" },
-    { name: "Bootstrap", level: 85, icon: "🅱️" }
-  ],
-  backend: [
-    { name: "Python", level: 95, icon: "�" },
-    { name: "Node.js", level: 80, icon: "�" },
-    { name: "Express.js", level: 75, icon: "�" },
-    { name: "Django", level: 70, icon: "🎯" },
-    { name: "PostgreSQL", level: 75, icon: "🐘" },
-    { name: "MongoDB", level: 70, icon: "🍃" },
-    { name: "FastAPI", level: 80, icon: "⚡" },
-    { name: "Flask", level: 85, icon: "�️" }
-  ],
-  aiml: [
-    { name: "TensorFlow", level: 90, icon: "🧠" },
-    { name: "PyTorch", level: 85, icon: "🔥" },
-    { name: "OpenCV", level: 88, icon: "👁️" },
-    { name: "Scikit-learn", level: 85, icon: "📊" },
-    { name: "Pandas", level: 90, icon: "🐼" },
-    { name: "NumPy", level: 95, icon: "�" },
-    { name: "Matplotlib", level: 85, icon: "📈" },
-    { name: "Computer Vision", level: 85, icon: "�" }
-  ],
-  tools: [
-    { name: "Git", level: 90, icon: "📝" },
-    { name: "Docker", level: 70, icon: "🐳" },
-    { name: "Linux", level: 80, icon: "🐧" },
-    { name: "Jupyter", level: 90, icon: "📓" },
-    { name: "VS Code", level: 95, icon: "💻" },
-    { name: "Figma", level: 70, icon: "🎨" },
-    { name: "Postman", level: 85, icon: "📮" },
-    { name: "MySQL", level: 80, icon: "�️" }
-  ]
-};
+export const skills: SkillCategory[] = [
+  {
+    label: 'Backend',
+    items: [
+      { name: '.NET', href: 'https://dotnet.microsoft.com/en-us/apps/aspnet' },
+      { name: 'Python', href: 'https://www.python.org' },
+      { name: 'Django', href: 'https://www.djangoproject.com' },
+      { name: 'FastAPI', href: 'https://fastapi.tiangolo.com' },
+      { name: 'Flask', href: 'https://flask.palletsprojects.com' },
+      { name: 'Streamlit', href: 'https://streamlit.io' },
+      { name: 'GraphQL', href: 'https://graphql.org' },
+      { name: 'C#' },
+      { name: 'ASP.NET Core' },
+      { name: 'Node.js' },
+      { name: 'Express.js' },
+    ],
+  },
+  {
+    label: 'Frontend',
+    items: [
+      { name: 'JavaScript', href: 'https://www.javascript.com' },
+      { name: 'HTML5', href: 'https://developer.mozilla.org/en-US/docs/Web/Guide/HTML/HTML5' },
+      { name: 'CSS3', href: 'https://developer.mozilla.org/en-US/docs/Web/CSS' },
+      { name: 'React', href: 'https://react.dev' },
+      { name: 'Tailwind CSS', href: 'https://tailwindcss.com' },
+      { name: 'TypeScript' },
+      { name: 'Next.js' },
+      { name: 'Bootstrap' },
+    ],
+  },
+  {
+    label: 'Machine learning',
+    items: [
+      { name: 'PyTorch', href: 'https://pytorch.org' },
+      { name: 'Jupyter', href: 'https://jupyter.org' },
+      { name: 'TensorFlow', href: 'https://www.tensorflow.org' },
+      { name: 'OpenCV', href: 'https://opencv.org' },
+      { name: 'NumPy', href: 'https://numpy.org' },
+      { name: 'Pandas', href: 'https://pandas.pydata.org' },
+      { name: 'Google Colab', href: 'https://colab.research.google.com' },
+      { name: 'MediaPipe', href: 'https://mediapipe.dev' },
+      { name: 'MLflow', href: 'https://mlflow.org' },
+      { name: 'Scikit-learn' },
+      { name: 'Matplotlib' },
+      { name: 'Computer Vision' },
+    ],
+  },
+  {
+    label: 'Databases',
+    items: [
+      { name: 'MySQL', href: 'https://www.mysql.com' },
+      { name: 'PostgreSQL', href: 'https://www.postgresql.org' },
+      { name: 'MongoDB', href: 'https://www.mongodb.com' },
+      { name: 'SQLite', href: 'https://www.sqlite.org' },
+      { name: 'Supabase', href: 'https://supabase.com' },
+    ],
+  },
+  {
+    label: 'Tools',
+    items: [
+      { name: 'PythonAnywhere', href: 'https://www.pythonanywhere.com' },
+      { name: 'Git', href: 'https://git-scm.com' },
+      { name: 'GitHub', href: 'https://github.com' },
+      { name: 'GitKraken', href: 'https://www.gitkraken.com' },
+      { name: 'Docker', href: 'https://www.docker.com' },
+      { name: 'Ubuntu', href: 'https://ubuntu.com' },
+      { name: 'VS Code Insiders', href: 'https://code.visualstudio.com/insiders/' },
+      { name: 'Linux' },
+      { name: 'VS Code' },
+      { name: 'Figma' },
+      { name: 'Postman' },
+    ],
+  },
+];
 
 export const experience: Experience[] = [
   {
@@ -62,7 +94,7 @@ export const experience: Experience[] = [
     company: "Softifybd Limited",
     position: "Software Engineer",
     duration: "Nov 2025 - Sep 2026",
-    description: "Contributing to the development of ISPDigital, an ISP management and billing ERP system using C#, ASP.NET Core, MVC, and WebAPI. Diagnosing and resolving production issues reported by support teams, improving system stability and reliability across live deployments. Refactored controller-level business logic into a dedicated service layer, reducing duplication and improving maintainability.",
+    description: "Contributed to ISPDigital, an ISP management and billing ERP system using C#, ASP.NET Core, MVC, and WebAPI. Diagnosed and resolved production issues reported by support teams, improving system stability and reliability across live deployments. Refactored controller-level business logic into a dedicated service layer, reducing duplication and improving maintainability.",
     technologies: ["C#", "ASP.NET Core", "MVC", "WebAPI", "ERP"]
   }
 ];
@@ -72,7 +104,7 @@ export const voluntaryExperience: Experience[] = [
     company: "BUP Infotech Club",
     position: "Head of Competitive Programming",
     duration: "Mar 2024 - Aug 2025",
-    description: "Supervise training for juniors in algorithmic problem solving. Organize and host weekly programming contests. Led the club's competitive programming initiatives and mentored students in data structures and algorithms.",
+    description: "Supervised training for juniors in algorithmic problem solving. Organized and hosted weekly programming contests. Led the club's competitive programming initiatives and mentored students in data structures and algorithms.",
     technologies: ["C++", "C", "Problem Solving", "Algorithms", "Data Structures", "Teaching"]
   }
 ];
@@ -82,7 +114,7 @@ export const education: Education[] = [
     degree: "Bachelor of Science in Information & Communication Engineering",
     institution: "Bangladesh University of Professionals (BUP)",
     duration: "2021 - 2025",
-    description: "Recently graduated with a B.Sc. degree in Information and Communication Engineering. Focus on Software Engineering, Machine Learning, and Communication Systems. Active in competitive programming and technical leadership roles.",
+    description: "I studied software engineering, machine learning and communication systems while competing in programming contests.",
     grade: "3.59"
   },
   {
@@ -91,4 +123,4 @@ export const education: Education[] = [
     duration: "Completed",
     description: "Completed higher secondary education in Science group with focus on Mathematics, Physics, and Chemistry, building strong analytical and problem-solving foundations for engineering studies."
   }
-]; 
+];

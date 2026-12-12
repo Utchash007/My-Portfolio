@@ -2,8 +2,8 @@ import { site } from '../data/site';
 
 export default function TrustPage({ path }: { path: string }) {
   return (
-    <section className="section-padding bg-dark-900 min-h-screen pt-32">
-      <div className="container-custom max-w-3xl space-y-6 text-gray-400 leading-relaxed [&_h1]:text-4xl [&_h1]:font-bold [&_h1]:text-white [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-white [&_a]:text-primary-400">
+    <article className={['/about', '/contact', '/privacy'].includes(path) ? 'wrap document' : 'wrap document missing'}>
+      <div>
         {path === '/about' ? <>
           <h1>About Shariar Hasan</h1>
           <p>I am Shariar Hasan, a software engineer based in Dhaka, Bangladesh, with a B.Sc. in Information and Communication Engineering from Bangladesh University of Professionals. My work spans full stack development with React, Python and Django, alongside an interest in backend engineering, DevOps and AI/ML.</p>
@@ -32,11 +32,11 @@ export default function TrustPage({ path }: { path: string }) {
           <h2>Privacy questions</h2>
           <p>Contact <a href={`mailto:${site.email}`}>{site.email}</a> with questions about information you sent or to request deletion of correspondence. Include enough context to identify the message without sharing unnecessary sensitive information.</p>
         </> : <>
-          <h1>404 — Page not found</h1>
+          <h1>404. Page not found</h1>
           <p>The requested page does not exist on Shariar Hasan’s portfolio. It may have moved, or the address may be incorrect.</p>
           <p>Visit the <a href="/">homepage</a>, <a href="/sitemap.xml">sitemap</a> or <a href="/llms.txt">agent guide</a> to find available content.</p>
         </>}
       </div>
-    </section>
+    </article>
   );
 }
