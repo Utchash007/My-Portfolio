@@ -30,9 +30,9 @@ function App({ path = '/' }: { path?: string }) {
           <>
             <Hero />
             <About />
-            <Skills />
-            <Projects />
             <Experience />
+            <Projects />
+            <Skills />
             <Education />
             <Achievements />
             <Contact />

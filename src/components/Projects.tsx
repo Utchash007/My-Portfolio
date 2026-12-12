@@ -1,129 +1,47 @@
-import { motion } from 'framer-motion';
-import { ExternalLink, Github } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { projects } from '../data/projects';
-import { Project } from '../types';
+import Terminal from './Terminal';
 
-const Projects: React.FC = () => {
-  const featuredProjects: Project[] = projects.filter(project => project.featured);
+export default function Projects() {
+  const [terminalOpen, setTerminalOpen] = useState(false);
+
+  useEffect(() => {
+    const shortcut = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        if (!event.repeat) setTerminalOpen(current => !current);
+      }
+    };
+    window.addEventListener('keydown', shortcut);
+    return () => window.removeEventListener('keydown', shortcut);
+  }, []);
 
   return (
-    <section id="projects" className="section-padding bg-dark-900">
-      <div className="container-custom">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <span className="section-badge">Portfolio</span>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-            Featured Projects
-          </h2>
-          <p className="text-lg text-gray-400 max-w-2xl mx-auto">
-            Here are some of my recent projects that showcase my skills and experience
-          </p>
-        </motion.div>
-
-        {/* Featured Projects */}
-        <div className="grid lg:grid-cols-2 gap-8 mb-16">
-          {featuredProjects.map((project, index) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="card overflow-hidden group flex flex-col h-full"
-            >
-              {/* Project Image */}
-              <div className="relative overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  width={600}
-                  height={400}
-                  loading="lazy"
-                  className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
-                  onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-                    e.currentTarget.src = `https://via.placeholder.com/600x400/0a0a0a/14b8a6?text=${encodeURIComponent(project.title)}`;
-                  }}
-                />
-                <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center space-x-4">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-3 bg-white/10 backdrop-blur-sm rounded-full border border-white/20 hover:bg-white/20 transition-colors duration-200 text-white"
-                    aria-label="View on GitHub"
-                  >
-                    <Github className="w-5 h-5" />
-                  </a>
-                  {project.live !== "#" && (
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-3 bg-white/10 backdrop-blur-sm rounded-full border border-white/20 hover:bg-white/20 transition-colors duration-200 text-white"
-                      aria-label="View Live Demo"
-                    >
-                      <ExternalLink className="w-5 h-5" />
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              {/* Project Content */}
-              <div className="p-6 flex flex-col flex-grow">
-                <h3 className="text-xl font-bold text-white mb-3">
-                  {project.title}
-                </h3>
-                <p className="text-gray-400 mb-4 leading-relaxed flex-grow">
-                  {project.description}
-                </p>
-
-                {/* Technologies */}
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="tech-tag"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Project Links */}
-                <div className="flex space-x-4 mt-auto">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center space-x-2 text-gray-400 hover:text-primary-400 transition-colors duration-200 text-sm"
-                  >
-                    <Github className="w-4 h-4" />
-                    <span>Source Code</span>
-                  </a>
-                  {project.live !== "#" && (
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center space-x-2 text-gray-400 hover:text-primary-400 transition-colors duration-200 text-sm"
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                      <span>Live Demo</span>
-                    </a>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+    <section id="projects" className="wrap work">
+      <div className="work-heading">
+        <h2>Selected work</h2>
+        <button id="open-terminal-btn" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k"
+          title="Ctrl / ⌘ + K" onClick={() => setTerminalOpen(true)}>Open terminal</button>
       </div>
+      <div className="project-grid">
+        {projects.filter(project => project.featured).map(project => (
+          <article className="project" key={project.id}>
+            <div className="print">
+              <img src={project.image} alt={project.title + ' interface'} loading="lazy" />
+            </div>
+            <h3>{project.title}</h3>
+            <p>{project.description}</p>
+            <p className="technologies">{project.technologies.join(', ')}</p>
+            <div className="actions">
+              <a href={project.github} aria-label={project.title + ' source code'} target="_blank" rel="noopener noreferrer">Source code</a>
+              {project.live !== '#' && (
+                <a href={project.live} aria-label={project.title + ' live demo'} target="_blank" rel="noopener noreferrer">Live demo</a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+      <Terminal isOpen={terminalOpen} onClose={() => setTerminalOpen(false)} />
     </section>
   );
-};
-
-export default Projects;
+}
