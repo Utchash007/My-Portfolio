@@ -53,7 +53,7 @@ export default function Hero() {
       </div>
       <div className="wrap introduction">
         <h1>Shariar Hasan</h1>
-        <p>I build billing systems and machine learning tools.</p>
+        <p>I build full stack systems and machine learning solutions.</p>
         <div className="actions">
           <a className="primary" href="#projects">View work</a>
           <a href="#contact">Get in touch</a>
