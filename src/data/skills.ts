@@ -96,6 +96,13 @@ export const experience: Experience[] = [
     duration: "Nov 2025 - Sep 2026",
     description: "Contributed to ISPDigital, an ISP management and billing ERP system using C#, ASP.NET Core, MVC, and WebAPI. Diagnosed and resolved production issues reported by support teams, improving system stability and reliability across live deployments. Refactored controller-level business logic into a dedicated service layer, reducing duplication and improving maintainability.",
     technologies: ["C#", "ASP.NET Core", "MVC", "WebAPI", "ERP"]
+  },
+  {
+    company: "Room24.com (FomsTravel)",
+    position: "Associate Software Engineer, Full-Stack (.NET / Angular)",
+    duration: "Dec 2026 - Present",
+    description: "Build and maintain features for Room24.com, FomsTravel.de, and OmniDesk, a back-office and car management system. Develop REST APIs with ASP.NET Core and C#, build Angular interfaces with TypeScript, and design tables and optimize queries in SQL Server. Integrate hotel and flight supplier APIs, payment services, and email providers. Write tests, review code, resolve production issues, and work with QA on CI/CD releases.",
+    technologies: ["C#", "ASP.NET Core", "Angular", "TypeScript", "SQL Server", "REST APIs", "CI/CD"]
   }
 ];
 
