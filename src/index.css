@@ -308,6 +308,7 @@ html:has(dialog[open]) { overflow-y: hidden; }
   .results dd { text-align: left; }
   .total strong { display: inline-block; font-size: 2.5rem; margin-right: 4px; }
   .contact::before { background-position: 75% center; opacity: .16; }
+  .contact .actions a { min-width: 44px; justify-content: center; }
   footer .wrap { gap: 12px; }
 }
 @media (max-width: 520px) {
