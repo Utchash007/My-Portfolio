@@ -196,6 +196,7 @@ section[id] { scroll-margin-top: 32px; }
 
 /* Work history and profile */
 .section { padding-block: var(--section); }
+#experience { margin-top: var(--section); padding-top: 0; }
 .band { padding-block: calc(var(--section) * .72); background: var(--color-panel); color: var(--color-ink); }
 .split, .portrait {
   display: grid;
