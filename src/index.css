@@ -124,6 +124,19 @@ section[id] { scroll-margin-top: 32px; }
 .work { padding-bottom: var(--section); }
 .work-heading { align-items: baseline; border-bottom: 1px solid var(--color-muted); padding-bottom: 16px; }
 .work-heading button { font: 400 clamp(.9375rem, 1.25vw, 1.25rem)/1.4 var(--font-code); min-height: 44px; white-space: nowrap; }
+@media (width > 760px) and (height < 620px) {
+  .introduction {
+    align-self: start;
+    min-height: 100svh;
+    align-content: center;
+    padding-block: clamp(76px, 7.5vw, 112px) 12px;
+  }
+  .hero h1 { font-size: clamp(6rem, 14.6vw, 34svh); }
+  .introduction p {
+    font-size: clamp(1.5rem, 2.65vw, 7svh);
+    margin: 12px 0 24px;
+  }
+}
 @media (max-width: 760px) {
   .menu-toggle { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -8px; }
   .masthead nav {
